@@ -66,6 +66,11 @@ input.s{width:100%;border:2px solid var(--line);background:var(--card);color:var
 .wel .pic{display:flex;justify-content:center;padding:28px 0 12px}
 .wel .ring{width:216px;height:216px;border-radius:50%;border:5px solid #ffc83d;box-shadow:0 0 0 8px rgba(255,255,255,.25),0 12px 28px rgba(0,0,0,.25);background:radial-gradient(circle at 50% 32%,#e6f3ff 0%,#9ccbff 60%,#5aa2ff 100%);overflow:hidden;position:relative}
 .wel .ring img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;transform:none;display:block}
+.tabs{display:flex;gap:8px;margin:14px 0 10px}
+.tabs button{flex:1;font-family:inherit;font-size:15px;font-weight:700;padding:11px 8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+:root[data-theme="dark"] .tabs button.on,@media (prefers-color-scheme:dark){.tabs button.on{color:#071a3d}}
+.sec.na{opacity:.5;cursor:default}
 </style>
 </head>
 <body>
@@ -89,6 +94,8 @@ function welcome(edit){
   window.scrollTo(0,0);
 }
 const L=['أ','ب','ج','د'];
+let VIEW='all';
+const FREQ=[{"n": 1, "name": "المجالات", "id": 3, "g": "القسم الأول في الاختبار"}, {"n": 2, "name": "السجادة الدائرية", "id": 12, "g": "القسم الأول في الاختبار"}, {"n": 3, "name": "سلمى", "id": 13, "g": "القسم الأول في الاختبار"}, {"n": 4, "name": "الحوادث", "id": 15, "g": "القسم الأول في الاختبار"}, {"n": 5, "name": "دول المغرب العربي", "id": 28, "g": "القسم الأول في الاختبار"}, {"n": 6, "name": "النجار", "id": 33, "g": "القسم الأول في الاختبار"}, {"n": 7, "name": "طلاب التقنية", "id": 34, "g": "القسم الأول في الاختبار"}, {"n": 8, "name": "القروض الاستهلاكية", "id": 36, "g": "القسم الأول في الاختبار"}, {"n": 9, "name": "الأسد", "id": 39, "g": "القسم الأول في الاختبار"}, {"n": 10, "name": "الزيتون", "id": 41, "g": "القسم الأول في الاختبار"}, {"n": 11, "name": "الالتقاء", "id": 49, "g": "القسم الأول في الاختبار"}, {"n": 12, "name": "السمك", "id": 50, "g": "القسم الأول في الاختبار"}, {"n": 13, "name": "السهم", "id": 67, "g": "القسم الأول في الاختبار"}, {"n": 14, "name": "سرعة السيارة", "id": 70, "g": "القسم الأول في الاختبار"}, {"n": 15, "name": "القطاعات", "id": 73, "g": "القسم الأول في الاختبار"}, {"n": 16, "name": "النبتة", "id": 83, "g": "القسم الأول في الاختبار"}, {"n": 17, "name": "الأغنام", "id": 84, "g": "القسم الأول في الاختبار"}, {"n": 18, "name": "المكالمات", "id": 85, "g": "القسم الأول في الاختبار"}, {"n": 19, "name": "المكيف", "id": 87, "g": "القسم الأول في الاختبار"}, {"n": 20, "name": "فلسطين", "id": 91, "g": "القسم الأول في الاختبار"}, {"n": 21, "name": "حرف W", "id": 1, "g": "القسم الثاني في الاختبار"}, {"n": 22, "name": "الخريجين", "id": 2, "g": "القسم الثاني في الاختبار"}, {"n": 23, "name": "الثلاجة", "id": 5, "g": "القسم الثاني في الاختبار"}, {"n": 24, "name": "الطابعة", "id": 18, "g": "القسم الثاني في الاختبار"}, {"n": 25, "name": "الصناديق", "id": 29, "g": "القسم الثاني في الاختبار"}, {"n": 26, "name": "الأسلحة", "id": 38, "g": "القسم الثاني في الاختبار"}, {"n": 27, "name": "الوقود", "id": 47, "g": "القسم الثاني في الاختبار"}, {"n": 28, "name": "إدارة الأعمال", "id": 48, "g": "القسم الثاني في الاختبار"}, {"n": 29, "name": "المقالة", "id": 54, "g": "القسم الثاني في الاختبار"}, {"n": 30, "name": "المستشفيات", "id": 59, "g": "القسم الثاني في الاختبار"}, {"n": 31, "name": "تقفيلة الرياضيات", "id": 61, "g": "القسم الثاني في الاختبار"}, {"n": 32, "name": "الطريق", "id": 64, "g": "القسم الثاني في الاختبار"}, {"n": 33, "name": "العد القفزي", "id": 65, "g": "القسم الثاني في الاختبار"}, {"n": 34, "name": "الصادرات والواردات", "id": 68, "g": "القسم الثاني في الاختبار"}, {"n": 35, "name": "القمح", "id": 71, "g": "القسم الثاني في الاختبار"}, {"n": 36, "name": "رسائل مروان", "id": 72, "g": "القسم الثاني في الاختبار"}, {"n": 37, "name": "المزارع", "id": 78, "g": "القسم الثاني في الاختبار"}, {"n": 38, "name": "الهللة", "id": 80, "g": "القسم الثاني في الاختبار"}, {"n": 39, "name": "الأشجار", "id": 92, "g": "القسم الثاني في الاختبار"}, {"n": 40, "name": "قدرة التوصيل", "id": 88, "g": "القسم الثالث في الاختبار"}, {"n": 41, "name": "التين", "id": 89, "g": "القسم الثالث في الاختبار"}, {"n": 42, "name": "التقديرات الدراسية", "id": 94, "g": "القسم الثالث في الاختبار"}, {"n": 43, "name": "مستحضرات التجميل", "id": 95, "g": "القسم الثالث في الاختبار"}, {"n": 44, "name": "ساعة الحائط", "id": 96, "g": "القسم الثالث في الاختبار"}, {"n": 45, "name": "الروبوت", "id": 97, "g": "القسم الثالث في الاختبار"}, {"n": 46, "name": "الميداليات", "id": 98, "g": "القسم الثالث في الاختبار"}, {"n": 47, "name": "مئذنة المسجد", "id": 99, "g": "القسم الثالث في الاختبار"}, {"n": 48, "name": "الملاهي", "id": 100, "g": "القسم الثالث في الاختبار"}, {"n": 49, "name": "درجة الخبرة", "id": 101, "g": "القسم الثالث في الاختبار"}, {"n": 50, "name": "الموزونة", "id": 102, "g": "القسم الثالث في الاختبار"}, {"n": 51, "name": "مبلغ مصعب", "id": 103, "g": "القسم الثالث في الاختبار"}, {"n": 52, "name": "الكتب التاريخية", "id": 104, "g": "القسم الثالث في الاختبار"}, {"n": 53, "name": "طبق التفاح", "id": 105, "g": "القسم الثالث في الاختبار"}, {"n": 54, "name": "هواوي", "id": 106, "g": "القسم الثالث في الاختبار"}, {"n": 55, "name": "فيزياء خالد", "id": 107, "g": "القسم الثالث في الاختبار"}, {"n": 56, "name": "ساعات رياضة أسماء", "id": 108, "g": "القسم الثالث في الاختبار"}, {"n": 57, "name": "مدن كورونا", "id": 109, "g": "القسم الثالث في الاختبار"}, {"n": 58, "name": "الكتب الشعرية", "id": 110, "g": "القسم الثالث في الاختبار"}, {"n": 59, "name": "صفوف كورونا", "id": 111, "g": "القسم الثالث في الاختبار"}, {"n": 60, "name": "شطائر اللحم", "id": 112, "g": "القسم الثالث في الاختبار"}, {"n": 61, "name": "النجمة", "id": 113, "g": "القسم الثالث في الاختبار"}, {"n": 62, "name": "كعكة هند", "id": 114, "g": "القسم الثالث في الاختبار"}, {"n": 63, "name": "الشاورما", "id": 115, "g": "القسم الثالث في الاختبار"}, {"n": 64, "name": "الفنادق", "id": 116, "g": "القسم الثالث في الاختبار"}, {"n": 65, "name": "فطور النساء", "id": 117, "g": "القسم الثالث في الاختبار"}, {"n": 66, "name": "المواد المفضلة", "id": 118, "g": "القسم الثالث في الاختبار"}, {"n": 67, "name": "عائلات فهد", "id": 119, "g": "القسم الثالث في الاختبار"}, {"n": 68, "name": "الشعب ١", "id": 120, "g": "القسم الثالث في الاختبار"}, {"n": 69, "name": "الشعب ٢", "id": 121, "g": "القسم الثالث في الاختبار"}, {"n": 70, "name": "أسيل والهدايا", "id": 122, "g": "القسم الثالث في الاختبار"}, {"n": 71, "name": "البلاط", "id": 123, "g": "القسم الثالث في الاختبار"}, {"n": 72, "name": "المخبوزات والحلويات", "id": 124, "g": "القسم الثالث في الاختبار"}, {"n": 73, "name": "رياضة مهند", "id": 125, "g": "القسم الثالث في الاختبار"}, {"n": 74, "name": "أعمار السكان", "id": 126, "g": "القسم الثالث في الاختبار"}, {"n": 75, "name": "راشد ورائد", "id": 127, "g": "القسم الثالث في الاختبار"}, {"n": 76, "name": "المدخنين", "id": 9, "g": "القسم الرابع في الاختبار"}, {"n": 77, "name": "عسير", "id": 10, "g": "القسم الرابع في الاختبار"}, {"n": 78, "name": "البوصة", "id": 22, "g": "القسم الرابع في الاختبار"}, {"n": 79, "name": "سعاد", "id": 25, "g": "القسم الرابع في الاختبار"}, {"n": 80, "name": "مقياس الرسم وهند", "id": 30, "g": "القسم الرابع في الاختبار"}, {"n": 81, "name": "القوارب", "id": 35, "g": "القسم الرابع في الاختبار"}, {"n": 82, "name": "الحاصلين على جيد جداً", "id": 37, "g": "القسم الرابع في الاختبار"}, {"n": 83, "name": "مصانع الإمارات", "id": 40, "g": "القسم الرابع في الاختبار"}, {"n": 84, "name": "المنزل إلى المصنع", "id": 43, "g": "القسم الرابع في الاختبار"}, {"n": 85, "name": "الدينار", "id": 44, "g": "القسم الرابع في الاختبار"}, {"n": 86, "name": "الأقسام", "id": 51, "g": "القسم الرابع في الاختبار"}, {"n": 87, "name": "الشرقية", "id": 52, "g": "القسم الرابع في الاختبار"}, {"n": 88, "name": "الأطفال الذكور", "id": 58, "g": "القسم الرابع في الاختبار"}, {"n": 89, "name": "التخصصات", "id": 63, "g": "القسم الرابع في الاختبار"}, {"n": 90, "name": "الخبز", "id": 66, "g": "القسم الرابع في الاختبار"}, {"n": 91, "name": "القوارير", "id": 4, "g": "القسم الخامس في الاختبار"}, {"n": 92, "name": "الساق والورقة", "id": 6, "g": "القسم الخامس في الاختبار"}, {"n": 93, "name": "الفئات العمرية", "id": 8, "g": "القسم الخامس في الاختبار"}, {"n": 94, "name": "الجالون", "id": 11, "g": "القسم الخامس في الاختبار"}, {"n": 95, "name": "الانسياب", "id": 14, "g": "القسم الخامس في الاختبار"}, {"n": 96, "name": "اليمن", "id": 16, "g": "القسم الخامس في الاختبار"}, {"n": 97, "name": "المسجد", "id": 19, "g": "القسم الخامس في الاختبار"}, {"n": 98, "name": "رحلة المعلمين", "id": 21, "g": "القسم الخامس في الاختبار"}, {"n": 99, "name": "الاستثمار", "id": 23, "g": "القسم الخامس في الاختبار"}, {"n": 100, "name": "بدلالة ص", "id": 26, "g": "القسم الخامس في الاختبار"}, {"n": 101, "name": "التلفاز", "id": 27, "g": "القسم الخامس في الاختبار"}, {"n": 102, "name": "المدرب", "id": 31, "g": "القسم الخامس في الاختبار"}, {"n": 103, "name": "معلم الرياضيات الظالم", "id": 46, "g": "القسم الخامس في الاختبار"}, {"n": 104, "name": "المراجعين", "id": 128, "g": "القسم الخامس في الاختبار"}];
 let store={prog:{}};
 try{const r=localStorage.getItem('qaisar_v1');if(r)store=JSON.parse(r)||store}catch(e){}
 if(!store.prog)store.prog={};
@@ -114,23 +121,34 @@ function home(filter){
   <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:12px"><span>التقدم الكلي</span><span>${ar(done.length)}/${ar(DATA.length)} · ${ar(pct)}٪</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>
   <div class="row"><button class="btn b1" onclick="openSec(${nextS.id})">القسم التالي ◂</button><button class="btn b2" onclick="randomTest()">اختبار عشوائي 🔀</button></div>
 
+  <div class="tabs"><button id="tAll" class="${VIEW==='all'?'on':''}" onclick="VIEW='all';home()">جميع الأقسام (${ar(DATA.length)})</button><button id="tFreq" class="${VIEW==='freq'?'on':''}" onclick="VIEW='freq';home()">الأكثر تكرارًا (${ar(FREQ.length)})</button></div>
   <input class="s" id="q" type="search" inputmode="numeric" placeholder="ابحث برقم القسم أو اسمه..." value="${filter||''}">
   <div class="grid" id="g"></div>`;
   const g=$('g');
   function draw(){
     const f=($('q').value||'').trim();
     const fn=f.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    if(VIEW==='freq'){
+      let lastG='';
+      g.innerHTML=FREQ.filter(x=>!f||String(x.n)===fn||x.name.includes(f)).map(x=>{
+        let hd='';if(x.g!==lastG){lastG=x.g;hd=`<div style="grid-column:1/-1;font-weight:800;font-size:16px;color:var(--wine);margin:10px 2px 0">${x.g}</div>`}
+        if(!x.id)return hd+`<button class="sec na" disabled><b>${ar(x.n)}</b><small>${x.name}</small><span class="tag">غير متوفر بعد</span>${starHtml(0)}</button>`;
+        const p=P[x.id],d=p&&p.done;
+        return hd+`<button class="sec ${d?'done':''}" onclick="openSec(${x.id},${x.n})"><b>${ar(x.n)}</b><small>${x.name}</small>${d?`<span class="tag">${ar(p.pct)}٪ — ${ar(p.best)}/${ar(p.total)}</span>${starHtml(stars(p.pct))}`:`<span class="tag">لم يُحل</span>${starHtml(0)}`}</button>`}).join('')||'<p style="text-align:center;color:var(--mute)">لا توجد نتائج</p>';
+      return;
+    }
     g.innerHTML=DATA.filter(s=>!f||String(s.id)===fn||s.name.includes(f)).map(s=>{const p=P[s.id];const d=p&&p.done;
       return `<button class="sec ${d?'done':''}" onclick="openSec(${s.id})"><b>${ar(s.id)}</b><small>${s.name}</small>${d?`<span class="tag">${ar(p.pct)}٪ — ${ar(p.best)}/${ar(p.total)}</span>${starHtml(stars(p.pct))}`:`<span class="tag">لم يُحل</span>${starHtml(0)}`}</button>`}).join('')||'<p style="text-align:center;color:var(--mute)">لا توجد نتائج</p>';
   }
   $('q').oninput=draw;draw();
 }
-function openSec(id){
+function openSec(id,n){
+  const fq=n?FREQ.find(x=>x.n===n):null;
   const s=DATA.find(x=>x.id===id),p=store.prog[id];
   const qs=s.qs.map((q,i)=>({...q,sid:id,qi:i}));
   let ans=Array(qs.length).fill(null),idx=0,el=0;
   if(p&&!p.done&&p.ans){ans=p.ans;el=p.el||0;const f=ans.findIndex(a=>a===null);idx=f<0?0:f}
-  Q={mode:'sec',title:'القسم '+ar(id)+' — '+s.name,sid:id,qs,ans,idx,el,fin:false};
+  Q={mode:'sec',fn:fq?n:0,title:fq?'القسم '+ar(n)+' — '+fq.name:'القسم '+ar(id)+' — '+s.name,sid:id,qs,ans,idx,el,fin:false};
   startTimer();showQ();
 }
 function randomTest(){
@@ -171,11 +189,11 @@ function finish(){
   Q.fin=true;stopTimer();
   const unans=Q.ans.filter(x=>x===null).length;
   if(Q.mode==='sec'){const old=store.prog[Q.sid]||{};store.prog[Q.sid]={done:true,best:Math.max(score,old.best||0),pct:Math.max(pct,old.pct||0),total,last:score};delete store.prog[Q.sid].ans;save()}
-  const nx=Q.mode==='sec'?DATA.find(s=>s.id===Q.sid+1):null;
+  const nx=Q.mode==='sec'?(Q.fn?FREQ.find(x=>x.n===Q.fn+1):DATA.find(s=>s.id===Q.sid+1)):null;
   app.innerHTML=`<button class="back" onclick="home()">▸ الأقسام</button><div class="res"><div style="color:var(--mute)">${Q.title}</div><div class="big">${ar(pct)}٪</div>${starHtml(stars(pct))}<p style="font-size:17px">${ar(score)} صحيحة من ${ar(total)} · الوقت ${fmt(Q.el)}</p>${unans?`<p style="color:var(--bad)">تنبيه: ${ar(unans)} سؤال بلا إجابة</p>`:''}
-  <div class="row"><button class="btn b1" onclick="${Q.mode==='sec'?`restart(${Q.sid})`:'randomTest()'}">إعادة المحاولة</button>${nx?`<button class="btn b2" onclick="restart(${nx.id})">القسم التالي ◂</button>`:`<button class="btn b2" onclick="home()">الأقسام</button>`}</div></div>`;
+  <div class="row"><button class="btn b1" onclick="${Q.mode==='sec'?`restart(${Q.sid},${Q.fn||0})`:'randomTest()'}">إعادة المحاولة</button>${nx?`<button class="btn b2" onclick="restart(${nx.id},${Q.fn?nx.n:0})">القسم التالي ◂</button>`:`<button class="btn b2" onclick="home()">الأقسام</button>`}</div></div>`;
 }
-function restart(id){const p=store.prog[id];if(p)delete p.ans;openSec(id)}
+function restart(id,n){const p=store.prog[id];if(p)delete p.ans;openSec(id,n||0)}
 store.name?home():welcome();
 </script>
 </body></html>
