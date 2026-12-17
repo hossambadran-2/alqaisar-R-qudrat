@@ -79,6 +79,10 @@ input.s{width:100%;border:2px solid var(--line);background:var(--card);color:var
 .mimg{flex:0 0 46%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;max-height:150px}.mimg img{width:100%;height:auto;display:block}
 .mm{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:right}.mm b{font-size:14px;color:var(--wine)}.mm span{font-size:12px;color:var(--bad)}.mm .btn{padding:9px 8px;font-size:13px;flex:none}
 .mnone{text-align:center;color:var(--mute);padding:34px 10px}.mnone b{display:block;font-size:18px;color:var(--ink);margin:6px 0}
+
+.fb.wr{background:var(--badbg);border:2px solid var(--bad);border-radius:14px;padding:10px;animation:shk .4s}
+.fb.wr .wa{font-size:16px;margin-top:4px;color:var(--ink)}.fb.wr .wa b{color:var(--ok);font-size:20px}.fb.wr .wn{font-size:12px;font-weight:500;color:var(--mute);margin-top:4px}
+@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 </style>
 </head>
 <body>
@@ -201,7 +205,7 @@ function showQ(){
   const q=Q.qs[Q.idx],a=Q.ans[Q.idx],n=Q.qs.length;
   const answered=Q.ans.filter(x=>x!==null).length;
   const opts=L.map(l=>{let c='op';if(a!==null){if(keyed(q)){if(l===q.a)c+=' ok';else if(l===a)c+=' bad'}else if(l===a)c+=' sel'}return `<button class="${c}" ${a!==null?'disabled':''} onclick="pick('${l}')">${l}</button>`}).join('');
-  let fb='';if(a!==null){fb=!keyed(q)?'<div class="fb n">لا يتوفر مفتاح إجابة لهذا السؤال في الملف الأصلي</div>':a===q.a?'<div class="fb ok">إجابة صحيحة ✓</div>':`<div class="fb bad">إجابة خاطئة — الصحيحة: ${q.a}</div>`}else fb='<div class="fb"></div>';
+  let fb='';if(a!==null){fb=!keyed(q)?'<div class="fb n">لا يتوفر مفتاح إجابة لهذا السؤال في الملف الأصلي</div>':a===q.a?`<div class="fb ok">إجابة صحيحة ✓${Q.idx<Q.qs.length-1?'<div class="wn" style="color:var(--mute);font-weight:500">الانتقال للسؤال التالي تلقائيًا…</div>':''}</div>`:`<div class="fb bad wr"><div>✗ إجابة خاطئة</div><div class="wa">الإجابة الصحيحة: <b>${q.a}</b> &nbsp;·&nbsp; اختيارك: <b>${a}</b></div><div class="wn">${Q.mode==='mist'?'راجع السؤال جيدًا ثم انتقل للتالي':'📒 أُضيف السؤال إلى دفتر الأخطاء لتراجعه لاحقًا'}</div></div>`}else fb='<div class="fb"></div>';
   const dots=Q.qs.map((x,i)=>{const v=Q.ans[i];let c=v===null?'':(!keyed(x)?'':v===x.a?'ok':'bad');if(i===Q.idx)c+=' cur';return `<button class="${c}" onclick="go(${i})">${ar(i+1)}</button>`}).join('');
   const last=Q.idx===n-1;
   app.innerHTML=`<button class="back" onclick="home()">▸ الأقسام</button>
@@ -213,7 +217,8 @@ function showQ(){
   <div class="dots">${dots}</div>`;
   window.scrollTo(0,0);
 }
-function go(i){if(i<0||i>=Q.qs.length)return;Q.idx=i;showQ()}
+let ADV=0;
+function go(i){clearTimeout(ADV);if(i<0||i>=Q.qs.length)return;Q.idx=i;showQ()}
 function pick(l){
   if(Q.ans[Q.idx]!==null)return;Q.ans[Q.idx]=l;
   {const q=Q.qs[Q.idx];
@@ -222,8 +227,12 @@ function pick(l){
      else if(Q.mode==='mist'&&store.wrong[k]){delete store.wrong[k];save()}}}
   if(Q.mode==='sec'){const p=store.prog[Q.sid]||{};p.ans=Q.ans;p.el=Q.el;p.done=p.done||false;store.prog[Q.sid]=p;save()}
   showQ();
+  {const q=Q.qs[Q.idx];
+   if(keyed(q)&&l===q.a&&Q.idx<Q.qs.length-1){const cur=Q,ix=Q.idx;clearTimeout(ADV);
+     ADV=setTimeout(()=>{if(Q===cur&&!Q.fin&&Q.idx===ix)go(ix+1)},1000)}
+   else if(keyed(q)&&l!==q.a&&navigator.vibrate){try{navigator.vibrate(200)}catch(e){}}}
 }
-function finish(){
+function finish(){clearTimeout(ADV);
   const total=Q.qs.filter(keyed).length;
   const score=Q.qs.reduce((a,q,i)=>a+(keyed(q)&&Q.ans[i]===q.a?1:0),0);
   const pct=total?Math.round(score/total*100):0;
